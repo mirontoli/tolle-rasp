@@ -1,0 +1,875 @@
+{
+  "format": "solidcraft/36",
+  "name": "027-tablet-wall-mount",
+  "units": "mm",
+  "params": [
+    {
+      "name": "d1",
+      "expr": "50",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d2",
+      "expr": "50",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d6",
+      "expr": "5 mm",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "main-block",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "flipped",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        }
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [
+              0.0,
+              0.0
+            ],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [
+              0.0,
+              -50.0
+            ],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [
+              50.0,
+              -50.0
+            ],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [
+              50.0,
+              0.0
+            ],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [
+              0.0,
+              0.0
+            ],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          },
+          {
+            "id": "k5",
+            "type": "coincident",
+            "p": 0,
+            "q": 4
+          },
+          {
+            "id": "k6",
+            "type": "length",
+            "l": 1,
+            "value": 50.0,
+            "param": "d1"
+          },
+          {
+            "id": "k7",
+            "type": "length",
+            "l": 0,
+            "value": 50.0,
+            "param": "d2"
+          }
+        ],
+        "counters": {
+          "k": 7,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Extrude1",
+      "suppressed": false,
+      "body_names": [
+        "tablet-wall-mount"
+      ],
+      "param_names": [
+        "d3"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "curves",
+        "loops": [
+          [
+            "l1",
+            "l2",
+            "l3",
+            "l4"
+          ]
+        ]
+      },
+      "extent": {
+        "distance": "-12.2 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Fillet1",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            50.0,
+            50.0,
+            10.0
+          ]
+        }
+      ],
+      "edge_names": [
+        "F2:side:l3|F2:side:l4"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          0.0,
+          0.0,
+          5.0
+        ]
+      ],
+      "radius": "8 mm"
+    },
+    {
+      "id": 4,
+      "name": "Shell1",
+      "suppressed": false,
+      "param_names": [
+        "d5"
+      ],
+      "face_names": [
+        "F2:side:l2",
+        "F2:side:l1",
+        "F2:bottom"
+      ],
+      "type": "shell",
+      "faces": [
+        [
+          50.0,
+          47.95055709674244,
+          5.016461454120929
+        ],
+        [
+          46.763285137582784,
+          50.0,
+          4.745962816704945
+        ],
+        [
+          29.03391997263753,
+          27.512319269895215,
+          14.3
+        ]
+      ],
+      "thickness": "2 mm",
+      "body": "tablet-wall-mount",
+      "tangent_chain": true
+    },
+    {
+      "id": 7,
+      "name": "lip",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "face",
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            9.999999999999996
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "at": [
+          0.5939433179095038,
+          12.0060800525579,
+          10.000000000000114
+        ],
+        "name": "F2:bottom",
+        "anchor": {
+          "target": {
+            "body": "tablet-wall-mount",
+            "origin_feature": 2,
+            "name": "F2:bottom",
+            "point": [
+              50.0,
+              50.0,
+              9.999999999999998
+            ],
+            "certificate": {
+              "kind": "lineage"
+            }
+          },
+          "component": 0,
+          "path": [],
+          "author_path": [],
+          "coordinates": [
+            0.0,
+            0.0
+          ],
+          "x_axis": [
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [
+              0.0,
+              0.0
+            ],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [
+              8.000000000000004,
+              8.000000000000002
+            ],
+            "fixed": true,
+            "link": "j1"
+          },
+          {
+            "id": "p2",
+            "pos": [
+              3.552713678800501e-15,
+              8.000000000000014
+            ],
+            "fixed": true,
+            "link": "j1"
+          },
+          {
+            "id": "p3",
+            "pos": [
+              8.000000000000004,
+              1.7763568394002505e-15
+            ],
+            "fixed": true,
+            "link": "j1"
+          },
+          {
+            "id": "p4",
+            "pos": [
+              0.0,
+              50.0
+            ],
+            "fixed": true,
+            "link": "j1"
+          },
+          {
+            "id": "p5",
+            "pos": [
+              2.0,
+              50.0
+            ],
+            "fixed": true,
+            "link": "j1"
+          },
+          {
+            "id": "p6",
+            "pos": [
+              1.9999999999999956,
+              8.000000000000005
+            ],
+            "fixed": true,
+            "link": "j1"
+          },
+          {
+            "id": "p7",
+            "pos": [
+              8.000000000000005,
+              1.9999999999999982
+            ],
+            "fixed": true,
+            "link": "j1"
+          },
+          {
+            "id": "p8",
+            "pos": [
+              50.0,
+              0.0
+            ],
+            "fixed": true,
+            "link": "j1"
+          },
+          {
+            "id": "p9",
+            "pos": [
+              50.0,
+              2.0
+            ],
+            "fixed": true,
+            "link": "j1"
+          },
+          {
+            "id": "p10",
+            "pos": [
+              7.0,
+              50.0
+            ],
+            "fixed": true
+          },
+          {
+            "id": "p11",
+            "pos": [
+              6.999999999999996,
+              8.000000000000005
+            ],
+            "fixed": true
+          },
+          {
+            "id": "p12",
+            "pos": [
+              8.000000000000004,
+              6.999999999999994
+            ],
+            "fixed": true
+          },
+          {
+            "id": "p13",
+            "pos": [
+              50.0,
+              7.0
+            ],
+            "fixed": true
+          }
+        ],
+        "curves": [
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 1,
+            "a": 2,
+            "b": 3,
+            "construction": false,
+            "link": "j1"
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 2,
+            "b": 4,
+            "construction": false,
+            "link": "j1"
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false,
+            "link": "j1"
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 1,
+            "a": 6,
+            "b": 7,
+            "construction": false,
+            "link": "j1"
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false,
+            "link": "j1"
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 8,
+            "b": 3,
+            "construction": false,
+            "link": "j1"
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 7,
+            "b": 9,
+            "construction": false,
+            "link": "j1"
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 9,
+            "b": 8,
+            "construction": false,
+            "link": "j1"
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false
+          },
+          {
+            "id": "a3",
+            "type": "arc",
+            "c": 1,
+            "a": 11,
+            "b": 12,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 12,
+            "b": 13,
+            "construction": false
+          },
+          {
+            "id": "l9",
+            "type": "line",
+            "a": 13,
+            "b": 9,
+            "construction": false
+          },
+          {
+            "id": "l10",
+            "type": "line",
+            "a": 10,
+            "b": 5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "parallel",
+            "a": 4,
+            "b": 8
+          },
+          {
+            "id": "k2",
+            "type": "parallel",
+            "a": 6,
+            "b": 10
+          },
+          {
+            "id": "k3",
+            "type": "offset_distance",
+            "output": "l7",
+            "value": 5.0,
+            "reverse": false,
+            "param": "d6"
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 11
+          },
+          {
+            "id": "k5",
+            "type": "horizontal",
+            "l": 12
+          }
+        ],
+        "links": [
+          {
+            "id": "j1",
+            "kind": "project",
+            "source": {
+              "type": "face",
+              "body": "tablet-wall-mount",
+              "at": [
+                7.636073895175715,
+                1.3667225965001844,
+                9.999999999999998
+              ]
+            },
+            "face_name": "F2:bottom",
+            "auto_face": true
+          }
+        ],
+        "offsets": [
+          {
+            "sources": [
+              [
+                "l3",
+                true
+              ],
+              [
+                "a2",
+                true
+              ],
+              [
+                "l5",
+                true
+              ]
+            ],
+            "outputs": [
+              "l7",
+              "a3",
+              "l8"
+            ],
+            "distance": 5.0,
+            "closed": false
+          }
+        ],
+        "counters": {
+          "a": 3,
+          "j": 1,
+          "k": 5,
+          "l": 10,
+          "p": 13
+        }
+      }
+    },
+    {
+      "id": 10,
+      "name": "Extrude2",
+      "suppressed": false,
+      "param_names": [
+        "d7"
+      ],
+      "type": "extrude",
+      "sketch": 7,
+      "profiles": {
+        "type": "curves",
+        "loops": [
+          [
+            "a2",
+            "l5",
+            "l9",
+            "l8",
+            "a3",
+            "l7",
+            "l10",
+            "l3"
+          ]
+        ]
+      },
+      "extent": {
+        "distance": "-2 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "tablet-wall-mount"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Hole1",
+      "suppressed": false,
+      "param_names": [
+        "d8",
+        "d9",
+        "d10",
+        "d11",
+        "d12",
+        "d13",
+        "d14"
+      ],
+      "edge_names": [
+        "F2:bottom|F2:side:l4",
+        "F2:side:l3|F2:start"
+      ],
+      "face_names": [
+        "F4:inner:F2:start"
+      ],
+      "type": "hole",
+      "position": [
+        25.0,
+        25.0,
+        2.0
+      ],
+      "direction": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "diameter": "4 mm",
+      "depth": "10 mm",
+      "hole": {
+        "type": "countersink",
+        "cs_diameter": "8 mm",
+        "cs_angle": "90 deg",
+        "tip_angle": "118 deg"
+      },
+      "references": [
+        {
+          "edge": [
+            8.881784197001252e-16,
+            29.000000000000007,
+            12.3
+          ],
+          "distance": "25"
+        },
+        {
+          "edge": [
+            29.000000000000004,
+            8.881784197001252e-16,
+            0.0
+          ],
+          "distance": "25"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Fillet2",
+      "suppressed": false,
+      "param_names": [
+        "d15"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            -1.0,
+            4.229421046191072e-17,
+            0.0
+          ],
+          "min": [
+            0.0,
+            0.0,
+            -4.83750884530519e-9
+          ],
+          "max": [
+            50.0,
+            50.00000000000001,
+            12.300000000000002
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "min": [
+            0.0,
+            0.0,
+            -4.83750884530519e-9
+          ],
+          "max": [
+            50.0,
+            50.00000000000001,
+            12.300000000000002
+          ]
+        },
+        {
+          "dir": [
+            -4.229421046191074e-17,
+            1.0,
+            0.0
+          ],
+          "min": [
+            0.0,
+            0.0,
+            -4.83750884530519e-9
+          ],
+          "max": [
+            50.0,
+            50.00000000000001,
+            12.300000000000002
+          ]
+        }
+      ],
+      "edge_names": [
+        "F2:bottom|F2:side:l3",
+        "F2:bottom|F3:blend:F2:side:l3|F2:side:l4#[F2:bottom]",
+        "F2:bottom|F2:side:l4"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          29.0,
+          8.881784197001252e-16,
+          12.3
+        ],
+        [
+          2.3431457505076208,
+          2.343145750507625,
+          12.3
+        ],
+        [
+          8.881784197001252e-16,
+          29.000000000000007,
+          12.3
+        ]
+      ],
+      "radius": "1 mm"
+    },
+    {
+      "id": 13,
+      "name": "Fillet3",
+      "suppressed": false,
+      "param_names": [
+        "d16"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "min": [
+            -1.9923546928936798e-16,
+            -2.448532079917435e-16,
+            -7.2562670215228306e-9
+          ],
+          "max": [
+            50.000000000000014,
+            50.00000000000001,
+            10.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "min": [
+            -1.9923546928936798e-16,
+            -2.448532079917435e-16,
+            -7.2562670215228306e-9
+          ],
+          "max": [
+            50.000000000000014,
+            50.00000000000001,
+            10.0
+          ]
+        }
+      ],
+      "edge_names": [
+        "F10:side:l8|F2:side:l2",
+        "F10:side:l7|F2:side:l1"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          50.0,
+          7.0,
+          8.999999999999998
+        ],
+        [
+          7.0,
+          50.0,
+          8.999999999999998
+        ]
+      ],
+      "radius": "2 mm"
+    }
+  ],
+  "next_id": 14,
+  "reserved_body_names": [
+    "Body1"
+  ]
+}

@@ -60,3 +60,9 @@ target/
 *.DS_Store
 
 **/nohup.out
+
+
+*.solidcraft.bak
+*.sc.bak
+*.json.lock
+*.sc.lock
